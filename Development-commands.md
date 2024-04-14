@@ -11,7 +11,7 @@ composer install
 yarn install
 
 # update database schema
-php bin/console doctrine:migrations:migrate
+symfony console doctrine:migrations:migrate
 
 # rebuild the icon font
 yarn icons
@@ -23,7 +23,7 @@ For local development, the most useful command is `symfony server:start -d`. Thi
 Here are the commands to run the additional background processes separately (if you used the `--no-workers` flag):
 
 - `yarn encore dev --watch` – automatically rebuild JS/CSS assets with Webpack Encore
-- `php bin/console messenger:consume async --time-limit=3600` – runs a messenger worker (for processing newly-uploaded documents)
+- `symfony console messenger:consume async --time-limit=3600` – runs a messenger worker (for processing newly-uploaded documents)
 
 This is all configured in the `.symfony.local.yaml` file in the project's root folder. [See Symfony docs for more info.](https://symfony.com/doc/current/setup/symfony_server.html)
 
