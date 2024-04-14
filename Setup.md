@@ -64,7 +64,7 @@ The Symfony command-line tool is very useful for local development. Install it f
 
 You will likely also want to set up a local certificate authority so that you don't have HTTPS errors in your browser when using the Symfony dev server. This can be done by running `symfony server:ca:install`.
 
-### Pre-commit hooks
+### Pre-commit hook
 
 Before committing, all tests and checks should be run. In order to enforce this, the `bin/pre-commit.sh` should be run as a pre-commit hook. Create the following file at `.git/hooks/pre-commit`:
 
