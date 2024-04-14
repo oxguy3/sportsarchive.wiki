@@ -11,13 +11,13 @@ cp -r sportsarchive/ sportsarchive-next/
 cd sportsarchive-next/
 git pull
 sudo chmod -R 777 var/cache/ var/log/
-php /usr/local/bin/composer install --no-dev --optimize-autoloader
+symfony composer install --no-dev --optimize-autoloader
 yarn install
-bin/fantasticon.sh
+yarn icons
 yarn encore production
 sudo chown -R www-data:www-data var/cache/ var/log/
-php bin/console doctrine:migrations:migrate
-php bin/console cache:clear
+symfony console doctrine:migrations:migrate
+symfony console cache:clear
 cd ..
 mv sportsarchive/ sportsarchive-prev/
 mv sportsarchive-next/ sportsarchive/
@@ -83,7 +83,8 @@ You need to have one or more messenger workers running so that PDFs get automati
 Description=Symfony messenger-consume %i
 
 [Service]
-ExecStart=php /opt/sportsarchive/bin/console messenger:consume async --time-limit=3600
+WorkingDirectory=/opt/sportsarchive
+ExecStart=symfony console messenger:consume async --time-limit=3600
 Restart=always
 RestartSec=30
 
