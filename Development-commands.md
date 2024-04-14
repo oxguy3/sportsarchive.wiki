@@ -14,7 +14,7 @@ yarn install
 php bin/console doctrine:migrations:migrate
 
 # rebuild the icon font
-bin/fantasticon.sh
+yarn icons
 ```
 
 ## Dev server
