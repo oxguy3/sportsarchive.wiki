@@ -12,7 +12,6 @@ This page documents the initial setup required for a new installation of this ap
 - NPM (sometimes included with Node.js)
 - Yarn (`npm install -g yarn`)
 - poppler-utils (`apt install poppler-utils`)
-- [Symfony binary](https://symfony.com/download) (only needed for local dev server)
 - PostgreSQL server
 
 ## Environment
@@ -54,26 +53,18 @@ You'll then need to set up the database with these commands:
 
 This project uses a constantly running worker to perform background tasks (namely, deriving assets from PDFs so that the BookReader plugin can work). On initial install, you'll need to set up the database table that task messages are stored in with this command: `php bin/console messenger:setup-transports`.
 
-You'll then need to run one or more workers via the `messenger:consume` command. For development work, the `symfony server:start -d` command will automatically start a worker (in addition to starting a web server and a webpack daemon). This is configured in the `.symfony.local.yaml` file.
+Once your instance of the site is up, you'll need to run one or more workers via the `messenger:consume` command. For development work, the Symfony CLI tool can automatically start a worker; see [[Development commands#Dev server]] for more info. For production use, a good way to keep workers running is with systemd; see [[Building#Messenger service]] for more details.
 
-For production use, an easy way to run workers is with systemd; here is my config file, which I have installed at `/etc/systemd/system/sportsarchive-messenger@.service`:
+## For local development
+These steps are only necessary for local development, and not for production building.
 
-```
-[Unit]
-Description=Symfony messenger-consume %i
+### Symfony CLI
 
-[Service]
-ExecStart=php /opt/sportsarchive/bin/console messenger:consume async --time-limit=3600
-Restart=always
-RestartSec=30
+The Symfony command-line tool is very useful for local development. Install it from [symfony.com/download](https://symfony.com/download).
 
-[Install]
-WantedBy=default.target
-```
+You will likely also want to set up a local certificate authority so that you don't have HTTPS errors in your browser when using the Symfony dev server. This can be done by running `symfony server:ca:install`.
 
-You can then spin up any number of workers with `systemctl start sportsarchive-messenger@1`. Change 1 to 2, 3, 4, etc to make more workers (currently, I use 5 workers on the production server). You can configure systemd to automatically start the service with `systemctl enable sportsarchive-messenger@1`.
-
-## Pre-commit hooks
+### Pre-commit hooks
 
 Before committing, all tests and checks should be run. In order to enforce this, the `bin/pre-commit.sh` should be run as a pre-commit hook. Create the following file at `.git/hooks/pre-commit`:
 
@@ -83,3 +74,6 @@ bin/pre-commit.sh
 ```
 
 Then make it executable with `chmod +x .git/hooks/pre-commit`.
+
+## What's next?
+Once you have completed all the setup steps on this page, you will have most of what your need to get going. For local development work, find next steps at [[Development commands]]. For production use, find next steps at [[Building]].
