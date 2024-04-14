@@ -36,7 +36,7 @@ S3_STORAGE_SECRET="secretgoeshere"
 S3_PREFIX=prod/
 ```
 
-### Database
+## Database
 
 You need a local Postgres server. If your server is running at 127.0.0.1:5432 with username/password is postgres/postgres, you don't need to set the database details. Otherwise, you'll need to add this line to your `.env.local` file:
 
