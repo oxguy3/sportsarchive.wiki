@@ -75,6 +75,24 @@ Here is my site config file for Apache:
 </VirtualHost>
 ```
 
+## Messenger service
+You need to have one or more messenger workers running so that PDFs get automatically rebuilt. For production use, an easy way to run workers is with systemd; here is my config file, which I have installed at `/etc/systemd/system/sportsarchive-messenger@.service`:
+
+```
+[Unit]
+Description=Symfony messenger-consume %i
+
+[Service]
+ExecStart=php /opt/sportsarchive/bin/console messenger:consume async --time-limit=3600
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
+```
+
+You can then spin up any number of workers with `systemctl start sportsarchive-messenger@1`. Change 1 to 2, 3, 4, etc to make more workers (currently, I use 5 workers on the production server). You can configure systemd to automatically start the service with `systemctl enable sportsarchive-messenger@1`.
+
 ## Image thumbnail server
 The site uses imgproxy for creating thumbnail versions of headshots. In production, this is currently installed via Docker with `docker pull darthsim/imgproxy:latest`. A script at `/root/start-imgproxy.sh` is used to start the Docker container:
 
