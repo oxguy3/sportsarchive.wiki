@@ -77,4 +77,4 @@ bin/pre-commit.sh
 Then make it executable with `chmod +x .git/hooks/pre-commit`.
 
 ## What's next?
-Once you have completed all the setup steps on this page, you will have most of what your need to get going. For local development work, find next steps at [[Development commands]]. For production use, find next steps at [[Building]].
+Once you have completed all the setup steps on this page, you will be most of the way there. For local development work, find next steps at [[Development commands]]. For production use, find next steps at [[Building]].
