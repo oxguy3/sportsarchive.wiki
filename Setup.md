@@ -11,9 +11,12 @@ This page documents the initial setup required for a new installation of this ap
   - Ideally should be named `composer` and located somewhere in your PATH (i.e. `/usr/local/bin/composer`)
 - [Node.js](https://nodejs.org/en/download/)
   - On Ubuntu, I installed the LTS release from [NodeSource](https://github.com/nodesource/distributions#readme) to get a new enough version.
+  - Arch: `pacman -S nodejs npm`
 - NPM (sometimes included with Node.js)
 - Yarn (`npm install -g yarn`)
-- poppler-utils (`apt install poppler-utils`)
+- poppler-utils
+  - Ubuntu: `apt install poppler-utils`
+  - Arch: `pacman -S poppler`
 - [Symfony CLI](https://symfony.com/download)
 - PostgreSQL server
 
