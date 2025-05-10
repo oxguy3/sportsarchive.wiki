@@ -3,9 +3,10 @@ This page documents the initial setup required for a new installation of this ap
 ## Requirements
 
 - PHP 8.1
-  - Extensions needed: gd, intl, mbstring, pgsql, xml
+  - Extensions included with most PHP distributions: cli, ctype, dom, iconv, opcache, pcre, posix, simplexml, tokenizer
+  - Extensions you'll probably need to install manually: gd, intl, mbstring, pgsql, xml
   - Ubuntu: `apt install php8.1 php8.1-gd php8.1-intl php8.1-mbstring php8.1-pgsql php8.1-xml`
-  - Arch: `yay -S php81 php81-gd php81-intl php81-mbstring php81-pgsql php81-xml`
+  - Arch: `yay -S php81 php81-cli php81-ctype php81-dom php81-gd php81-iconv php81-intl php81-mbstring php81-opcache php81-pgsql php81-posix php81-simplexml php81-tokenizer php81-xml`
 - [Composer](https://getcomposer.org/download/)
   - Ideally should be named `composer` and located somewhere in your PATH (i.e. `/usr/local/bin/composer`)
 - [Node.js](https://nodejs.org/en/download/)
