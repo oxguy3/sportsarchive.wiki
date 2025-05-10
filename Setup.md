@@ -9,9 +9,9 @@ This page documents the initial setup required for a new installation of this ap
   - Arch: `yay -S php81 php81-cli php81-ctype php81-curl php81-dom php81-fileinfo php81-gd php81-iconv php81-intl php81-mbstring php81-opcache php81-openssl php81-pgsql php81-phar php81-posix php81-simplexml php81-tokenizer php81-xml php81-xmlwriter`
 - [Composer](https://getcomposer.org/download/)
   - Ideally should be named `composer` and located somewhere in your PATH (i.e. `/usr/local/bin/composer`)
-- [Node.js](https://nodejs.org/en/download/)
+- [Node.js](https://nodejs.org/en/download/) version 20
   - On Ubuntu, I installed the LTS release from [NodeSource](https://github.com/nodesource/distributions#readme) to get a new enough version.
-  - Arch: `pacman -S nodejs npm`
+  - Arch: `pacman -S nvm; nvm install 20; nvm use 20`
 - NPM (sometimes included with Node.js)
 - Yarn (`npm install -g yarn`)
 - poppler-utils
