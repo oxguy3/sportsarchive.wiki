@@ -5,6 +5,7 @@ This page documents the initial setup required for a new installation of this ap
 - PHP 8.1
   - Extensions needed: gd, intl, mbstring, pgsql, xml
   - Ubuntu: `apt install php8.1 php8.1-gd php8.1-intl php8.1-mbstring php8.1-pgsql php8.1-xml`
+  - Arch: `yay -S php81 php81-gd php81-intl php81-mbstring php81-pgsql php81-xml`
 - [Composer](https://getcomposer.org/download/)
   - Ideally should be named `composer` and located somewhere in your PATH (i.e. `/usr/local/bin/composer`)
 - [Node.js](https://nodejs.org/en/download/)
