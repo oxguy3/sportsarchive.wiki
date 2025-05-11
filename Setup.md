@@ -2,11 +2,11 @@ This page documents the initial setup required for a new installation of this ap
 
 ## Requirements
 
-- PHP 8.1
+- PHP 8.3
   - Extensions included with most PHP distributions: cli, ctype, curl, dom, fileinfo, iconv, opcache, openssl, pcre, phar, posix, simplexml, tokenizer, xmlwriter
   - Extensions you'll probably need to install manually: gd, intl, mbstring, pgsql, xml
-  - Ubuntu: `apt install php8.1 php8.1-gd php8.1-intl php8.1-mbstring php8.1-pgsql php8.1-xml`
-  - Arch: `yay -S php81 php81-cli php81-ctype php81-curl php81-dom php81-fileinfo php81-gd php81-iconv php81-intl php81-mbstring php81-opcache php81-openssl php81-pgsql php81-phar php81-posix php81-simplexml php81-tokenizer php81-xml php81-xmlwriter`
+  - Ubuntu: `apt install php8.3 php8.3-gd php8.3-intl php8.3-mbstring php8.3-pgsql php8.3-xml`
+  - Arch: `yay -S php83 php83-cli php83-ctype php83-curl php83-dom php83-fileinfo php83-gd php83-iconv php83-intl php83-mbstring php83-opcache php83-openssl php83-pgsql php83-phar php83-posix php83-simplexml php83-tokenizer php83-xml php83-xmlwriter`
 - [Composer](https://getcomposer.org/download/)
   - Ideally should be named `composer` and located somewhere in your PATH (i.e. `/usr/local/bin/composer`)
 - [Node.js](https://nodejs.org/en/download/) version 20
@@ -35,7 +35,7 @@ In production, the `.env.local` file looks more like this:
 ```bash
 APP_ENV=prod
 APP_SECRET=secretgoeshere
-DATABASE_URL="postgresql://user:pass@127.0.0.1:5432/sportsarchive?serverVersion=13&charset=utf8"
+DATABASE_URL="postgresql://user:pass@127.0.0.1:5432/sportsarchive?serverVersion=14&charset=utf8"
 S3_STORAGE_KEY="keygoeshere"
 S3_STORAGE_SECRET="secretgoeshere"
 S3_PREFIX=prod/
@@ -46,7 +46,7 @@ S3_PREFIX=prod/
 You need a local Postgres server. If your server is running at 127.0.0.1:5432 with username/password is postgres/postgres, you don't need to set the database details. Otherwise, you'll need to add this line to your `.env.local` file:
 
 ```bash
-DATABASE_URL="postgresql://user:pass@127.0.0.1:5432/sportsarchive?serverVersion=13&charset=utf8"
+DATABASE_URL="postgresql://user:pass@127.0.0.1:5432/sportsarchive?serverVersion=14&charset=utf8"
 ```
 
 You'll then need to set up the database with these commands:
